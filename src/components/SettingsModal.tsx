@@ -40,7 +40,7 @@ export function SettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0f1420] p-5 shadow-2xl">
+      <div className="animate-modal-pop w-full max-w-md rounded-2xl border border-white/10 bg-[#0f1420] p-5 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-white">Engine Mode</h2>
           <button

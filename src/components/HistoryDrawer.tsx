@@ -40,7 +40,7 @@ export function HistoryDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
-      <div className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0c101b] shadow-2xl">
+      <div className="animate-slide-in-right flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0c101b] shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
           <h2 className="text-base font-semibold text-white">History ({items.length})</h2>
           <button

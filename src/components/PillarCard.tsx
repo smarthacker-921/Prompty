@@ -53,10 +53,11 @@ export const PILLAR_META: PillarMeta[] = [
 interface PillarCardProps {
   meta: PillarMeta;
   value: string;
+  index?: number;
   onChange: (key: keyof PromptPillars, nextValue: string) => void;
 }
 
-export function PillarCard({ meta, value, onChange }: PillarCardProps) {
+export function PillarCard({ meta, value, index = 0, onChange }: PillarCardProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const [copied, setCopied] = useState(false);
@@ -80,7 +81,10 @@ export function PillarCard({ meta, value, onChange }: PillarCardProps) {
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#111622] p-4 transition hover:border-white/[0.15]">
+    <div
+      style={{ animationDelay: `${index * 55}ms` }}
+      className="animate-fade-up flex flex-col rounded-2xl border border-white/[0.08] bg-[#111622]/90 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-white/[0.16] hover:shadow-lg hover:shadow-black/30"
+    >
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <span
           className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${meta.badgeColor}`}

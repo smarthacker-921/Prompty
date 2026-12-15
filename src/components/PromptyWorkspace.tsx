@@ -292,9 +292,12 @@ export function PromptyWorkspace() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#07090f]">
+      {/* Smooth continuous animated background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-indigo-600/10 blur-[130px]" />
-        <div className="absolute top-1/3 right-1/5 h-80 w-80 rounded-full bg-cyan-500/8 blur-[130px]" />
+        <div className="animate-grid-breathe absolute inset-0" />
+        <div className="animate-aurora-1 absolute -top-44 left-[12%] h-[460px] w-[460px] rounded-full bg-indigo-600/18 blur-[130px]" />
+        <div className="animate-aurora-2 absolute top-[28%] right-[10%] h-[420px] w-[420px] rounded-full bg-cyan-500/14 blur-[130px]" />
+        <div className="animate-aurora-3 absolute -bottom-32 left-[38%] h-[380px] w-[380px] rounded-full bg-violet-500/14 blur-[130px]" />
       </div>
 
       <Navbar
@@ -511,7 +514,7 @@ export function PromptyWorkspace() {
                 type="button"
                 disabled={loading}
                 onClick={() => void runEnhancement()}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition duration-200 hover:brightness-110 hover:shadow-indigo-500/35 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? (
                   <>
@@ -554,7 +557,7 @@ export function PromptyWorkspace() {
                 </div>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div key={result.id} className="animate-fade-up space-y-4">
                 {/* Compact Header & Copy Bar */}
                 <div className="rounded-2xl border border-white/[0.08] bg-[#0d111a]/95 p-4 shadow-xl">
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -697,10 +700,11 @@ export function PromptyWorkspace() {
                 {activeTab === "pillars" ? (
                   <div className="space-y-3.5">
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                      {PILLAR_META.map((meta) => (
+                      {PILLAR_META.map((meta, idx) => (
                         <PillarCard
                           key={`${result.id}-${meta.key}`}
                           meta={meta}
+                          index={idx}
                           value={result.pillars[meta.key]}
                           onChange={handlePillarUpdate}
                         />
@@ -725,7 +729,7 @@ export function PromptyWorkspace() {
                     )}
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-white/[0.08] bg-[#0d111a] p-4">
+                  <div className="animate-fade-up rounded-2xl border border-white/[0.08] bg-[#0d111a]/95 p-4">
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
                         <input
