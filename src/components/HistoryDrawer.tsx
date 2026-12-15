@@ -42,10 +42,7 @@ export function HistoryDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
       <div className="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0c101b] shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
-          <div>
-            <h2 className="text-base font-semibold text-white">Prompt History</h2>
-            <p className="text-xs text-slate-400">{items.length} saved transformations</p>
-          </div>
+          <h2 className="text-base font-semibold text-white">History ({items.length})</h2>
           <button
             type="button"
             onClick={onClose}
@@ -55,14 +52,14 @@ export function HistoryDrawer({
           </button>
         </div>
 
-        <div className="space-y-3 border-b border-white/[0.08] px-5 py-3">
+        <div className="space-y-2.5 border-b border-white/[0.08] px-5 py-3">
           <div className="relative">
             <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search past prompts..."
+              placeholder="Search history..."
               className="w-full rounded-xl border border-white/10 bg-[#07090f] py-2 pl-8 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400/50 focus:outline-none"
             />
           </div>
@@ -77,7 +74,7 @@ export function HistoryDrawer({
               }`}
             >
               <Star className="h-3 w-3" />
-              Favorites Only
+              Favorites
             </button>
             {items.length > 0 && (
               <button
@@ -94,7 +91,7 @@ export function HistoryDrawer({
         <div className="flex-1 space-y-2.5 overflow-y-auto p-4">
           {filtered.length === 0 ? (
             <div className="flex h-48 flex-col items-center justify-center text-center text-xs text-slate-500">
-              <p>No saved prompts match your filter.</p>
+              <p>No saved prompts yet.</p>
             </div>
           ) : (
             filtered.map((item) => (
@@ -133,7 +130,7 @@ export function HistoryDrawer({
                 <p className="line-clamp-2 text-xs text-slate-200">{item.weakPrompt}</p>
                 <div className="mt-2.5 flex items-center justify-between">
                   <span className="text-[10px] text-slate-500">
-                    {new Date(item.createdAt).toLocaleDateString()} · {item.engineUsed}
+                    {new Date(item.createdAt).toLocaleDateString()}
                   </span>
                   <button
                     type="button"
@@ -143,7 +140,7 @@ export function HistoryDrawer({
                     }}
                     className="inline-flex items-center gap-1 text-xs font-medium text-indigo-300 hover:text-indigo-200"
                   >
-                    Load
+                    Open
                     <ArrowUpRight className="h-3 w-3" />
                   </button>
                 </div>
