@@ -24,4 +24,4 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Engine Modes
 
 - **Smart Local Engine (Default):** Works immediately offline with zero API keys required.
-- **Live AI Mode (Optional):** Click **Engine** in the top navigation bar to select **Gemini Live** or **OpenAI Live** and enter your API key (saved locally in your browser), or configure `GEMINI_API_KEY` / `OPENAI_API_KEY` in `.env.local`.
+- **Live AI Mode (Optional):** Click **Engine** in the top navigation bar to select **Gemini Live** or **OpenAI Live** and enter your API key. It is saved locally in your browser and sent only with your requests. Server-side provider keys are not supported, preventing unauthenticated requests from using your provider account.

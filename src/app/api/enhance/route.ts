@@ -178,10 +178,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ result: localBaseline });
     }
 
-    const effectiveKey =
-      body.apiKey?.trim() ||
-      (engineMode === "gemini" ? process.env.GEMINI_API_KEY : process.env.OPENAI_API_KEY) ||
-      "";
+    const effectiveKey = body.apiKey?.trim() || "";
 
     if (!effectiveKey) {
       return NextResponse.json(
