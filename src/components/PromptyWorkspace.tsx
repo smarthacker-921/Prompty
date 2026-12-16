@@ -105,6 +105,8 @@ export function PromptyWorkspace() {
           geminiKey?: string;
           openaiKey?: string;
         };
+        // Hydrate persisted browser preferences after client-side mount.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (parsed.engineMode) setEngineMode(parsed.engineMode);
         if (parsed.geminiKey) setGeminiKey(parsed.geminiKey);
         if (parsed.openaiKey) setOpenaiKey(parsed.openaiKey);

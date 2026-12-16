@@ -11,14 +11,14 @@ html,
 body {
   background-color: var(--bg-base);
   color: #f1f5f9;
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 code,
 pre,
 .font-mono {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 /* Smooth GPU-accelerated background aurora drift */
